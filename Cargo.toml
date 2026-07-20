@@ -1,0 +1,8 @@
+[package]
+name = "mounts-table"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sander Vermeer"]
+description = "Print mounted filesystems filtered by type and options"
+
+[dependencies]
