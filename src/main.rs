@@ -108,6 +108,12 @@ mod tests {
     }
 
     #[test]
+    fn reads_source_prefix() {
+        let args = parse_args(&argv(&["--source", "/dev/sd"])).unwrap();
+        assert_eq!(args.filter.source_prefix.as_deref(), Some("/dev/sd"));
+    }
+
+    #[test]
     fn rejects_unknown_flag() {
         assert!(parse_args(&argv(&["--nope"])).is_err());
     }
@@ -115,5 +121,6 @@ mod tests {
     #[test]
     fn rejects_missing_value() {
         assert!(parse_args(&argv(&["--type"])).is_err());
+        assert!(parse_args(&argv(&["--source"])).is_err());
     }
 }
